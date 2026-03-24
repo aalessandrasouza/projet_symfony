@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande{% endblock %}
+
+{% block body %}
+    <h1>Confirmation de commande</h1>
+
+    {% if commande is null %}
+        <p>{{ message }}</p>
+    {% else %}
+        <p>Merci {{ usager.prenom }} {{ usager.nom }} !</p>
+
+        <p>Votre commande n° <strong>{{ commande.id }}</strong> a été créée le
+            <strong>{{ commande.dateCreation|date('d/m/Y H:i') }}</strong>.
+        </p>
+
+        <p>Elle contient {{ commande.ligneCommandes|length }} articles.</p>
+
+        <a href="{{ path('app_panier_index') }}">Retour au panier</a>
+    {% endif %}
+{% endblock %}

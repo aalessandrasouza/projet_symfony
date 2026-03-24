@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="fr" target-language="en" datatype="plaintext" original="file.ext">
+    <header>
+      <tool tool-id="symfony" tool-name="Symfony"/>
+    </header>
+    <body>
+      <trans-unit id="txgvtKx" resname="default.index.boutique">
+        <source>default.index.boutique</source>
+        <target>Store</target>
+      </trans-unit>
+      <trans-unit id="3Ed2_6O" resname="default.index.message_de_bienvenue">
+        <source>default.index.message_de_bienvenue</source>
+        <target>Welcome to our store</target>
+      </trans-unit>
+      <trans-unit id="QlA8Dnl" resname="default.navbar.boutique">
+        <source>default.navbar.boutique</source>
+        <target>Store</target>
+      </trans-unit>
+      <trans-unit id="dlgzLXm" resname="default.navbar.contact">
+        <source>default.navbar.contact</source>
+        <target>Contact</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

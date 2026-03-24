@@ -1,0 +1,99 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Usager index{% endblock %}
+
+{% block body %}
+
+    <div class="card col-md-6 offset-3">
+        <div class="card-header">
+            <a class="btn-back text-secondary" href="{{ path('app_default_boutique') }}">
+                <i class="fas fa-2x fa-arrow-circle-left"></i>
+            </a>
+            <h3>
+                <i class="fas fa-user-check"></i>
+                Connexion
+            </h3>
+        </div>
+
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Email</th>
+                    <th>Roles</th>
+                    <th>Nom</th>
+                    <th>Prenom</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for usager in usagers %}
+                    <tr>
+                        <td>{{ usager.id }}</td>
+                        <td>{{ usager.email }}</td>
+                        <td>{{ usager.roles ? usager.roles|json_encode : '' }}</td>
+                        <td>{{ usager.nom }}</td>
+                        <td>{{ usager.prenom }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7">no records found</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            <p>
+                Nouveau client ?
+                <a class="btn btn-sm btn-secondary" type="submit" href="{{ path('app_usager_new') }}">
+                    Inscription
+                </a>
+            </p>
+        </div>
+    </div>
+
+
+{% endblock %}
+
+{#{% extends 'base.html.twig' %}
+
+{% block title %}Usager index{% endblock %}
+
+{% block body %}
+    <h1>Usager index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Email</th>
+                <th>Roles</th>
+                <th>Password</th>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for usager in usagers %}
+            <tr>
+                <td>{{ usager.id }}</td>
+                <td>{{ usager.email }}</td>
+                <td>{{ usager.roles ? usager.roles|json_encode : '' }}</td>
+                <td>{{ usager.password }}</td>
+                <td>{{ usager.nom }}</td>
+                <td>{{ usager.prenom }}</td>
+                <td>
+                    <a href="{{ path('app_usager_show', {'id': usager.id}) }}">show</a>
+                    <a href="{{ path('app_usager_edit', {'id': usager.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_usager_new') }}">Create new</a>
+{% endblock %}#}
