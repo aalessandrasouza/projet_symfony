@@ -1,4 +1,4 @@
-<?php
+<?php // src/Service/PanierService.php
 namespace App\Service;
 
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -67,9 +67,10 @@ class PanierService
     public function getTotal(): float
     {
         $total = 0;
-        foreach ($this->panier as $idPproduit => $quantite) {
-            $produit = $this->produitRepository->find($idPproduit);
-            $total += $produit->getPrix() * $quantite;
+        foreach ($this->panier as $idProduit => $quantite) {
+            $produit = $this->produitRepository->find($idProduit);
+            if (!$produit) continue;
+            $total += ($produit->getPrix() ?? 0.0) * $quantite;
         }
         return $total;
     }
@@ -99,6 +100,8 @@ class PanierService
         foreach ($this->panier as $idPproduit => $quantite) {
             $produit = $this->produitRepository->find($idPproduit);
 
+            if (!$produit) continue;
+
             $tableauProduit = [
                 "produit" => $produit,
                 "quantite" => $quantite,
@@ -108,44 +111,46 @@ class PanierService
         return $array;
     }
 
-    public function panierToCommande(Usager $usager) : ?Commande
+    public function panierToCommande(Usager $usager): ?Commande
     {
-        // 1. Se o panier estiver vazio → nada a fazer
+        // si panier vide
         if (empty($this->panier)) {
             return null;
         }
-
-        // 2. Criar a commande
+        // création de la commande
         $commande = new Commande();
         $commande->setUsager($usager);
         $commande->setDateCreation(new \DateTimeImmutable());
         $commande->setValidation(false);
 
-        $this->em->persist($commande);
+        $this->entityManager->persist($commande);
 
-        // 3. Criar uma ligneCommande para cada produto do panier
+        // parcours du panier
         foreach ($this->panier as $idProduit => $quantite) {
 
-            $produit = $this->prodRepo->find($idProduit);
+            $produit = $this->produitRepository->find($idProduit);
 
+            if (!$produit) {
+                continue;
+            }
+
+            // création ligne de commande
             $ligne = new LigneCommande();
             $ligne->setCommande($commande);
             $ligne->setProduit($produit);
             $ligne->setQuantite($quantite);
-            $ligne->setPrix($produit->getPrix()); // preço no momento da compra
+            $ligne->setPrix((float)($produit->getPrix() ?? 0.0));
 
-            $this->em->persist($ligne);
+            $this->entityManager->persist($ligne);
         }
 
-        // 4. Salvar tudo no banco
-        $this->em->flush();
+        // sauvegarde en base
+        $this->entityManager->flush();
 
-        // 5. Esvaziar o panier
+        // vider le panier
         $this->vider();
 
-        // 6. Retornar a commande criada
+        // retourner la commande créée
         return $commande;
     }
-
-
 }

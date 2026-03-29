@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+{% block title %}
+    Mon panier
+{% endblock %}
+
+{% block body %}
+    <div class="main-div">
+
+        <div class="card col-md-12">
+
+            <div class="card-header">
+                <a class="btn-back text-secondary" href="{{ path('app_usager_commandes') }}">
+                    <i class="fas fa-2x fa-arrow-circle-left"></i>
+                </a>
+
+                <h3>Commande Passée</h3>
+            </div>
+
+            <div class="card-body">
+
+                L'usager
+                <strong>{{ commande.usager.prenom }}</strong>
+                <strong>{{ commande.usager.nom }}</strong>
+                a passé la commande n°
+                <span class="badge badge-pill badge-secondary">
+                {{ '%06d'|format(commande.id) }}
+            </span>
+
+                le
+                {{ commande.dateCreation|date('d/m/Y à H:i') }}
+
+                <hr>
+
+                <a class="btn btn-primary" href="{{ path('app_usager_commandes') }}">
+                    Mes commandes
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+{% endblock %}
