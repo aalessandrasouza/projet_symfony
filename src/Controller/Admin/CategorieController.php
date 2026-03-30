@@ -12,12 +12,12 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-#[IsGranted('ROLE_ADMIN')] // Accès réservé aux administrateurs
+#[IsGranted('ROLE_ADMIN')] // Accès réservé aux admins
 #[Route(
     path: '/{_locale}/admin/categorie',
+    name: 'admin_categorie_',
     requirements: ['_locale' => '%app.supported_locales%'],
-    defaults: ['_locale' => 'fr'],
-    name: 'admin_categorie_'
+    defaults: ['_locale' => 'fr']
 )]
 final class CategorieController extends AbstractController
 {

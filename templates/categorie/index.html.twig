@@ -1,20 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Categorie index{% endblock %}
+{% block title %}Liste des catégories{% endblock %}
 
 {% block body %}
-    <h1>Categorie index</h1>
+    <h1>Liste des catégories</h1>
 
     <table class="table">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>Libelle</th>
-                <th>Visuel</th>
-                <th>Texte</th>
-                <th>actions</th>
-            </tr>
+        <tr>
+            <th>Id</th>
+            <th>Libellé</th>
+            <th>Visuel</th>
+            <th>Texte</th>
+            <th>Actions</th>
+        </tr>
         </thead>
+
         <tbody>
         {% for categorie in categories %}
             <tr>
@@ -22,18 +23,37 @@
                 <td>{{ categorie.libelle }}</td>
                 <td>{{ categorie.visuel }}</td>
                 <td>{{ categorie.texte }}</td>
+
                 <td>
-                    <a href="{{ path('app_categorie_show', {'id': categorie.id}) }}">show</a>
-                    <a href="{{ path('app_categorie_edit', {'id': categorie.id}) }}">edit</a>
+                    <a class="btn btn-sm btn-info"
+                       href="{{ path('admin_categorie_app_categorie_show', {
+                           _locale: app.request.locale,
+                           id: categorie.id
+                       }) }}">
+                        Voir
+                    </a>
+
+                    <a class="btn btn-sm btn-warning"
+                       href="{{ path('admin_categorie_app_categorie_edit', {
+                           _locale: app.request.locale,
+                           id: categorie.id
+                       }) }}">
+                        Modifier
+                    </a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="5">no records found</td>
+                <td colspan="5">Aucune catégorie trouvée.</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_categorie_new') }}">Create new</a>
+    <a class="btn btn-primary"
+       href="{{ path('admin_categorie_app_categorie_new', {
+           _locale: app.request.locale
+       }) }}">
+        Créer une nouvelle catégorie
+    </a>
 {% endblock %}

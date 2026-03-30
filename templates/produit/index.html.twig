@@ -1,21 +1,21 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Produit index{% endblock %}
+{% block title %}Liste des produits{% endblock %}
 
 {% block body %}
-    <h1>Produit index</h1>
+    <h1>Liste des produits</h1>
 
     <table class="table">
         <thead>
-            <tr>
-                <th>Id</th>
-                <th>Libelle</th>
-                <th>Visuel</th>
-                <th>Texte</th>
-                <th>Prix</th>
-                <th>actions</th>
-            </tr>
+        <tr>
+            <th>Id</th>
+            <th>Libellé</th>
+            <th>Visuel</th>
+            <th>Texte</th>
+            <th>Actions</th>
+        </tr>
         </thead>
+
         <tbody>
         {% for produit in produits %}
             <tr>
@@ -23,19 +23,37 @@
                 <td>{{ produit.libelle }}</td>
                 <td>{{ produit.visuel }}</td>
                 <td>{{ produit.texte }}</td>
-                <td>{{ produit.prix }}</td>
+
                 <td>
-                    <a href="{{ path('app_produit_show', {'id': produit.id}) }}">show</a>
-                    <a href="{{ path('app_produit_edit', {'id': produit.id}) }}">edit</a>
+                    <a class="btn btn-sm btn-info"
+                       href="{{ path('admin_produit_app_produit_show', {
+                           _locale: app.request.locale,
+                           id: produit.id
+                       }) }}">
+                        Voir
+                    </a>
+
+                    <a class="btn btn-sm btn-warning"
+                       href="{{ path('admin_produit_app_produit_edit', {
+                           _locale: app.request.locale,
+                           id: produit.id
+                       }) }}">
+                        Modifier
+                    </a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="6">no records found</td>
+                <td colspan="5">Aucun produit trouvé.</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
 
-    <a href="{{ path('app_produit_new') }}">Create new</a>
+    <a class="btn btn-primary"
+       href="{{ path('admin_produit_app_produit_new', {
+           _locale: app.request.locale
+       }) }}">
+        Créer un nouveau produit
+    </a>
 {% endblock %}

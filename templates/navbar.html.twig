@@ -165,29 +165,21 @@
             {# Menu visible uniquement pour les admins #}
             {% if is_granted('ROLE_ADMIN') %}
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                        Back‑Office
+                    <a class="nav-link dropdown-toggle" data-toggle="dropdown">
+                        Admin
                     </a>
 
-                    <ul class="dropdown-menu">
-                        <li>
-                            <a class="dropdown-item"
-                               href="{{ path('admin_categorie_index', { _locale: app.request.locale }) }}">
-                                Gérer les catégories
-                            </a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item"
-                               href="{{ path('admin_produit_index', { _locale: app.request.locale }) }}">
-                                Gérer les produits
-                            </a>
-                        </li>
-                    </ul>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item"  href="{{ path('admin_produit_app_produit_index', { _locale: app.request.locale }) }}">
+                            Produits
+                        </a>
+                        <a class="dropdown-item" href="{{ path('admin_categorie_app_categorie_index', { _locale: app.request.locale })
+                        }}">
+                            Catégories
+                        </a>
+                    </div>
                 </li>
             {% endif %}
-
-
         </ul>
     </div>
 </nav>

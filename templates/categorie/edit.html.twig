@@ -1,13 +1,20 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Categorie{% endblock %}
+{% block title %}Modifier la catégorie{% endblock %}
 
 {% block body %}
-    <h1>Edit Categorie</h1>
+    <h1>Modifier la catégorie</h1>
 
-    {{ include('categorie/_form.html.twig', {'button_label': 'Update'}) }}
+    {{ include('categorie/_form.html.twig', {
+        button_label: 'Mettre à jour'
+    }) }}
 
-    <a href="{{ path('app_categorie_index') }}">back to list</a>
+    <a class="btn btn-secondary"
+       href="{{ path('admin_categorie_app_categorie_index', {
+           _locale: app.request.locale
+       }) }}">
+        Retour à la liste
+    </a>
 
     {{ include('categorie/_delete_form.html.twig') }}
 {% endblock %}
