@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Détail du produit
+{% endblock %}
+
+{% block body %}
+    <div class="card col-md-8 mx-auto">
+        <div class="card-header">
+            <a class="btn-back text-secondary"
+               href="{{ path('app_default_boutique', { _locale: app.request.locale }) }}">
+                <i class="fas fa-2x fa-arrow-circle-left"></i>
+            </a>
+
+            <h3>
+                <i class="fas fa-store"></i>
+                {{ produit.libelle }}
+            </h3>
+        </div>
+
+        <div class="card-body text-center">
+
+            {% if produit.visuel %}
+                <img src="{{ asset(produit.visuel) }}" class="card-img-produit mb-3" alt="{{ produit.libelle }}">
+            {% endif %}
+
+            <p><i>{{ produit.texte }}</i></p>
+
+            <h2>
+            <span class="badge badge-primary">
+                {{ produit.prix }} €
+            </span>
+            </h2>
+
+            <a href="{{ path('app_panier_ajouter', {
+                _locale: app.request.locale,
+                idProduit: produit.id,
+                quantite: 1
+            }) }}" class="btn btn-success mt-3">
+                Ajouter au panier
+            </a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,7 +1,7 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}
-    Accueil
+    Rayon
 {% endblock %}
 
 {% block body %}
@@ -22,7 +22,9 @@
                 {% for produit in produits %}
                     <div class="col-md-4">
                         <div class="card clickable"
-                             onclick="location = '{{ path('app_panier_ajouter', {idProduit: produit.id, quantite: 1}) }}'"
+                             {#onclick="location = '{{ path('app_panier_ajouter', {idProduit: produit.id, quantite: 1}) }}'"#}
+                            {# alteration en route #}
+                             onclick="location = '{{ path('app_boutique_produit', {_locale: app.request.locale, idProduit: produit.id}) }}'"
                              data-toggle="tooltip"
                              data-placement="bottom"
                              data-html="true"

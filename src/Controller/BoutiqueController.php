@@ -90,17 +90,29 @@ class BoutiqueController extends AbstractController
             'recherche' => $recherche,
         ]);
     }
-   /* public function findByLibelleOrTexte(string $recherche): array {
-        $entityManager = $this->getEntityManager();
-        $query = $entityManager->createQuery(
-            'SELECT p
-            FROM App\Entity\Boutique p
-            WHERE p.nom LIKE :recherche''
+
+    //Partie TP NOTÉ
+
+    #[Route(
+        path: '/produit/{idProduit}',
+        name: 'app_boutique_produit',
+    )]
+    public function produit(int $idProduit, ProduitRepository $produitRepository): Response
+    {
+        // Récupère le produit
+        $produit = $produitRepository->find($idProduit);
+
+        // Vérifie qu'il existe
+        if (!$produit) {
+            throw $this->createNotFoundException("Produit introuvable.");
+        }
+
+        // Affiche la page détail
+        return $this->render('boutique/produit.html.twig', [
+            'produit' => $produit,
+        ]);
+    }
 
 
-        )
-
-
-    }*/
 
 }
