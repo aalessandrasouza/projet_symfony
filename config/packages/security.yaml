@@ -53,6 +53,9 @@ security:
         - { path: "^/([a-z]{2})/usager$", roles: ROLE_CLIENT }
 
         - { path: "^/([a-z]{2})/panier/commander$", roles: ROLE_CLIENT }
+        - { path: '^/[a-z]{2}/admin', roles: ROLE_ADMIN } # Blocage total des pages admin
+
+
 
 
         # Exemple admin (non utilisé mais laissé en commentaire)
