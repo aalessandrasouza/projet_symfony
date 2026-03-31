@@ -55,6 +55,11 @@ security:
         - { path: "^/([a-z]{2})/panier/commander$", roles: ROLE_CLIENT }
         - { path: '^/[a-z]{2}/admin', roles: ROLE_ADMIN } # Blocage total des pages admin
 
+        # accès réservé aux usagers connectés
+        - { path: "^/mes-favoris", roles: ROLE_USER }   # page des favoris
+        - { path: "^/favori", roles: ROLE_USER }        # ajout/suppression
+
+
 
 
 

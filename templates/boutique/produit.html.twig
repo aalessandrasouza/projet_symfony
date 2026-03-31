@@ -27,9 +27,32 @@
             <p><i>{{ produit.texte }}</i></p>
 
             <h2>
-            <span class="badge badge-primary">
-                {{ produit.prix }} €
-            </span>
+                <span class="badge badge-primary">
+                    {{ produit.prix }} €
+                </span>
+
+                {# icône favoris #}
+                {% if app.user %}
+                    {% if app.user.favoris.contains(produit) %}
+{#                         coeur plein = déjà favori#}
+                        <a href="{{ path('app_favori_remove', {
+                            _locale: app.request.locale,
+                            id: produit.id
+                        }) }}"
+                           class="text-danger ml-2">
+                            <i class="fas fa-heart"></i>
+                        </a>
+                    {% else %}
+{#                         coeur vide = pas encore favori#}
+                        <a href="{{ path('app_favori_add', {
+                            _locale: app.request.locale,
+                            id: produit.id
+                        }) }}"
+                           class="text-secondary ml-2">
+                            <i class="far fa-heart"></i>
+                        </a>
+                    {% endif %}
+                {% endif %}
             </h2>
 
             <a href="{{ path('app_panier_ajouter', {

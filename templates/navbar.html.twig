@@ -8,78 +8,63 @@
             aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarsExampleDefault">
         <ul class="navbar-nav mr-auto">
+
             <li class="nav-item">
                 <a class="nav-link" href="{{ path('app_default_boutique') }}">
                     <i class="fas fa-store"></i>
                     {% trans %}default.navbar.boutique{% endtrans %}
                 </a>
             </li>
+
             <li class="nav-item">
                 <a class="nav-link" href="{{ path('app_default_contact') }}">
                     <i class="fas fa-comments"></i>
                     {% trans %}default.navbar.contact{% endtrans %}
                 </a>
             </li>
+
             <li class="nav-item">
                 <a class="nav-link" href="{{ path('app_panier_index') }}">
                     <i class="fas fa-shopping-cart"></i>
                     {{ app.session.get('panier')|length }}
-
-{#                    {{ render(controller('App\\Controller\\PanierController::nombreProduits')) }}#}
                     Produit(s)
                 </a>
             </li>
 
+            {# --- MES FAVORIS (apenas se logado) --- #}
+            {% if app.user %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_favoris', { _locale: app.request.locale }) }}">
+                        <i class="fas fa-heart"></i> Mes Favoris
+                    </a>
+                </li>
+            {% endif %}
+
             <ul class="navbar-nav my-0">
                 <li class="nav-item dropdown">
-        <span class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="fas fa-user"></i> {{ app.user?.prenom ?? 'Usager' }}
-        </span>
+                    <span class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <i class="fas fa-user"></i> {{ app.user?.prenom ?? 'Usager' }}
+                    </span>
+
                     <div class="dropdown-menu" aria-labelledby="dropdown02" style="min-width: 5rem;">
 
-                        {# Si aucun usager n'est connecté → afficher Connexion + Inscription #}
                         {% if not app.user %}
-                            <a class="dropdown-item" href="{{ path('app_login') }}">
-                                Connexion
-                            </a>
-                            <a class="dropdown-item" href="{{ path('app_usager_new') }}">
-                                Inscription
-                            </a>
-
-                            {# Désactivé car nécessite authentification #}
-                            <a class="dropdown-item disabled">
-                                Mon Compte
-                            </a>
-                            <a class="dropdown-item disabled">
-                                Mes Commandes
-                            </a>
-                            <a class="dropdown-item disabled">
-                                Déconnexion
-                            </a>
+                            <a class="dropdown-item" href="{{ path('app_login') }}">Connexion</a>
+                            <a class="dropdown-item" href="{{ path('app_usager_new') }}">Inscription</a>
+                            <a class="dropdown-item disabled">Mon Compte</a>
+                            <a class="dropdown-item disabled">Mes Commandes</a>
+                            <a class="dropdown-item disabled">Déconnexion</a>
 
                         {% else %}
-                            {# Si un usager est connecté → afficher les vraies options #}
-                            <a class="dropdown-item disabled">
-                                Connexion
-                            </a>
-                            <a class="dropdown-item disabled">
-                                Inscription
-                            </a>
+                            <a class="dropdown-item disabled">Connexion</a>
+                            <a class="dropdown-item disabled">Inscription</a>
 
-                            <a class="dropdown-item" href="{{ path('app_usager_index') }}">
-                                Mon Compte
-                            </a>
-
-                            <a class="dropdown-item" href="{{ path('app_usager_commandes') }}">
-                                Mes Commandes
-                            </a>
-
-                            <a class="dropdown-item" href="{{ path('app_logout') }}">
-                                Déconnexion
-                            </a>
-
+                            <a class="dropdown-item" href="{{ path('app_usager_index') }}">Mon Compte</a>
+                            <a class="dropdown-item" href="{{ path('app_usager_commandes') }}">Mes Commandes</a>
+                            <a class="dropdown-item" href="{{ path('app_logout') }}">Déconnexion</a>
                         {% endif %}
                     </div>
                 </li>
@@ -95,65 +80,43 @@
             </button>
         </form>
         <!-- Fin champ de recherche -->
+
         <!-- Début menu des monnaies -->
         <ul class="navbar-nav my-0">
             <li class="nav-item dropdown">
-				<span class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
+                <span class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
                       aria-expanded="false">
-					EUR
-				</span>
+                    EUR
+                </span>
                 <div class="dropdown-menu" aria-labelledby="dropdown02" style="min-width: 5rem;">
-                    <a class="dropdown-item"
-                       href="/info/R401/fr/boutique/changerMonnaie/GBP/app_default_index/%7B%22_locale%22:%22fr%22%7D">
-                        GBP
-                    </a>
-                    <a class="dropdown-item"
-                       href="/info/R401/fr/boutique/changerMonnaie/USD/app_default_index/%7B%22_locale%22:%22fr%22%7D">
-                        USD
-                    </a>
-                    <a class="dropdown-item"
-                       href="/info/R401/fr/boutique/changerMonnaie/CAD/app_default_index/%7B%22_locale%22:%22fr%22%7D">
-                        CAD
-                    </a>
-                    <a class="dropdown-item"
-                       href="/info/R401/fr/boutique/changerMonnaie/XOF/app_default_index/%7B%22_locale%22:%22fr%22%7D">
-                        XOF
-                    </a>
-                    <a class="dropdown-item"
-                       href="/info/R401/fr/boutique/changerMonnaie/PHP/app_default_index/%7B%22_locale%22:%22fr%22%7D">
-                        PHP
-                    </a>
-                    <a class="dropdown-item"
-                       href="/info/R401/fr/boutique/changerMonnaie/IDR/app_default_index/%7B%22_locale%22:%22fr%22%7D">
-                        IDR
-                    </a>
+                    <a class="dropdown-item" href="/info/R401/fr/boutique/changerMonnaie/GBP/app_default_index/%7B%22_locale%22:%22fr%22%7D">GBP</a>
+                    <a class="dropdown-item" href="/info/R401/fr/boutique/changerMonnaie/USD/app_default_index/%7B%22_locale%22:%22fr%22%7D">USD</a>
+                    <a class="dropdown-item" href="/info/R401/fr/boutique/changerMonnaie/CAD/app_default_index/%7B%22_locale%22:%22fr%22%7D">CAD</a>
+                    <a class="dropdown-item" href="/info/R401/fr/boutique/changerMonnaie/XOF/app_default_index/%7B%22_locale%22:%22fr%22%7D">XOF</a>
+                    <a class="dropdown-item" href="/info/R401/fr/boutique/changerMonnaie/PHP/app_default_index/%7B%22_locale%22:%22fr%22%7D">PHP</a>
+                    <a class="dropdown-item" href="/info/R401/fr/boutique/changerMonnaie/IDR/app_default_index/%7B%22_locale%22:%22fr%22%7D">IDR</a>
                 </div>
             </li>
         </ul>
         <!-- Fin menu des monnaies -->
 
-
-        <!-- Affichage des langues moins la langue locale courante -->
+        <!-- Affichage des langues -->
         <ul class="navbar-nav my-0">
-
             <li class="nav-item dropdown">
-                <!-- Affichage la locale courante -->
                 {% set currentLocale = app.request.attributes.get('_locale') %}
                 <span class="nav-link dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
                       aria-expanded="false">
-					<img src="{{ asset("images/locale/"~ currentLocale ~".png") }}" alt="{{ currentLocale }}">
-				</span>
+                    <img src="{{ asset("images/locale/"~ currentLocale ~".png") }}" alt="{{ currentLocale }}">
+                </span>
 
-                <!-- Affichage des langues possibles moins la locale courante -->
                 <div class="dropdown-menu" aria-labelledby="dropdown01" style="min-width: 5rem;">
                     {% for uneLocale in supported_locales | split('|') %}
-
-                        {% if (currentLocale != uneLocale) %}
+                        {% if currentLocale != uneLocale %}
                             {% set route = app.request.attributes.get('_route') %}
                             {% set params = app.request.attributes.get('_route_params') %}
                             {% set params = params | merge({'_locale': uneLocale }) %}
 
-                            <a class="dropdown-item" href="{{ path(route,params) }}">
+                            <a class="dropdown-item" href="{{ path(route, params) }}">
                                 <img src="{{ asset("images/locale/"~ uneLocale ~".png") }}" alt="{{ uneLocale }}">
                             </a>
                         {% endif %}
@@ -161,26 +124,15 @@
                 </div>
             </li>
 
-
-            {# Menu visible uniquement pour les admins #}
             {% if is_granted('ROLE_ADMIN') %}
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" data-toggle="dropdown">
-                        Admin
-                    </a>
-
+                    <a class="nav-link dropdown-toggle" data-toggle="dropdown">Admin</a>
                     <div class="dropdown-menu">
-                        <a class="dropdown-item"  href="{{ path('admin_produit_app_produit_index', { _locale: app.request.locale }) }}">
-                            Produits
-                        </a>
-                        <a class="dropdown-item" href="{{ path('admin_categorie_app_categorie_index', { _locale: app.request.locale })
-                        }}">
-                            Catégories
-                        </a>
+                        <a class="dropdown-item" href="{{ path('admin_produit_app_produit_index', { _locale: app.request.locale }) }}">Produits</a>
+                        <a class="dropdown-item" href="{{ path('admin_categorie_app_categorie_index', { _locale: app.request.locale }) }}">Catégories</a>
                     </div>
                 </li>
             {% endif %}
         </ul>
     </div>
 </nav>
-

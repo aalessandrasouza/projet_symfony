@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes favoris{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Mes favoris</h1>
+
+    {% if favoris is empty %}
+        <p>Aucun produit dans vos favoris.</p>
+    {% else %}
+        <ul class="list-group">
+
+            {% for produit in favoris %}
+                <li class="list-group-item d-flex align-items-center justify-content-between">
+
+                    {# IMAGE #}
+                    <div class="d-flex align-items-center">
+                        {% if produit.visuel %}
+                            <img src="{{ asset(produit.visuel) }}"
+                                 alt="{{ produit.libelle }}"
+                                 style="width: 80px; height: 80px; object-fit: cover; border-radius: 6px; margin-right: 15px;">
+                        {% endif %}
+
+                        {# NOM + PRIX #}
+                        <div>
+                            <strong>{{ produit.libelle }}</strong><br>
+                            <span class="text-muted">{{ produit.prix }} €</span>
+                        </div>
+                    </div>
+
+                    {# BOTOES #}
+                    <div class="d-flex">
+                        <a href="{{ path('app_boutique_produit', {
+                            _locale: app.request.locale,
+                            idProduit: produit.id
+                        }) }}"
+                           class="btn btn-primary btn-sm mr-2"
+                           style="width: 140px;">
+                            Voir le produit
+                        </a>
+
+                        <a href="{{ path('app_favori_remove', {
+                            _locale: app.request.locale,
+                            id: produit.id
+                        }) }}"
+                           class="btn btn-danger btn-sm"
+                           style="width: 140px;">
+                            Retirer
+                        </a>
+                    </div>
+
+                </li>
+            {% endfor %}
+
+        </ul>
+    {% endif %}
+{% endblock %}

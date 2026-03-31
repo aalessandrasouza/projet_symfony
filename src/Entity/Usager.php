@@ -52,9 +52,16 @@ class Usager implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Commande::class, mappedBy: 'usager')]
     private Collection $commandes;
 
+    // --- Relation ManyToMany Usager -> Produit] ---
+    #[ORM\ManyToMany(targetEntity: Produit::class, inversedBy: 'fans')]
+    private Collection $favoris; // produits favoris de l'usager
+
+
     public function __construct()
     {
         $this->commandes = new ArrayCollection();
+        $this->favoris = new ArrayCollection(); // init favoris
+
     }
 
     public function getId(): ?int
@@ -191,4 +198,25 @@ class Usager implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
+
+    public function getFavoris(): Collection
+    {
+        return $this->favoris; // retourne les produits favoris
+    }
+
+    public function addFavori(Produit $produit): static
+    {
+        if (!$this->favoris->contains($produit)) {
+            $this->favoris->add($produit); // ajoute un produit
+        }
+        return $this;
+    }
+
+    public function removeFavori(Produit $produit): static
+    {
+        $this->favoris->removeElement($produit); // retire un produit
+        return $this;
+    }
+
+
 }

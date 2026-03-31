@@ -37,9 +37,13 @@ class Produit
     #[ORM\OneToMany(targetEntity: LigneCommande::class, mappedBy: 'produit')]
     private Collection $ligneCommandes;
 
+    #[ORM\ManyToMany(targetEntity: Usager::class, mappedBy: 'favoris')]
+    private Collection $fans; // usagers qui aiment ce produit
     public function __construct()
     {
         $this->ligneCommandes = new ArrayCollection();
+        $this->fans = new ArrayCollection(); // init fans
+
     }
 
     public function getId(): ?int
@@ -136,4 +140,11 @@ class Produit
 
         return $this;
     }
+
+
+    public function getFans(): Collection
+    {
+        return $this->fans; // retourne les usagers
+    }
+
 }
